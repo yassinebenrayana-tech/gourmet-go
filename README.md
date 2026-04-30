@@ -1,5 +1,3 @@
-Tfadel Yassine, haw el README.md el kemel mta3 el Masterpiece mte3ek. Copi el klem hadha el kol f-west file esmou README.md fil root mta3 el project mte3ek f-IntelliJ walla f-GitHub.
-
 🚀 GourmetGo: Distributed Order Management System
 GourmetGo is a cloud-native microservices application built with Spring Boot 3 and Java 21. It demonstrates a robust implementation of distributed transactions using the Saga Orchestration Pattern and high-performance inter-service communication via gRPC.
 
