@@ -10,7 +10,7 @@ Kitchen Service: Handles meal preparation logic and recipe management.
 
 Accounting Service: Manages invoicing and payment processing.
 
-🛠️ Tech Stack
+🛠️ Technical Stack
 Backend: Spring Boot 3.x, Java 21
 
 Communication: gRPC (Protocol Buffers)
@@ -24,42 +24,42 @@ Migration: Flyway
 🚦 Saga Workflow (Orchestration)
 The system ensures data consistency across services using a state-machine approach:
 
-Order Created: Status set to PENDING.
+Order Created: Status is initially set to PENDING.
 
-Kitchen Check: Orchestrator calls Kitchen Service to verify and start preparation.
+Kitchen Check: Orchestrator calls the Kitchen Service to verify availability and start preparation.
 
-Payment: Orchestrator calls Accounting Service to generate an invoice.
+Payment Processing: Orchestrator calls the Accounting Service to generate an invoice.
 
 Completion: Once both services respond successfully, the order status is updated to COMPLETED.
 
 🚀 Getting Started
-Prerequisites
+📋 Prerequisites
 Docker & Docker Compose
 
 JDK 21
 
 Maven
 
-Running the System
+💻 Running the System
 Clone the repository:
 
 Bash
 git clone https://github.com/yassinebenrayana-tech/gourmet-go.git
-Spin up the databases:
+Spin up the infrastructure (Databases):
 
 Bash
 docker-compose up -d
 Build and Run Services:
-Run each service (Order, Kitchen, Accounting) from your IDE or via Maven:
+Launch each service (OrderServer, KitchenServer, AccountingServer) from your IDE or via Maven:
 
 Bash
 mvn spring-boot:run
 🧪 Testing & Results
 Since the services communicate via gRPC, you can manually verify the persistence and communication:
 
-Populate Data: Connect to the Order DB (Port 5431) and insert initial dishes via SQL.
+Data Population: Connect to the Order DB (Port 5431) and insert initial dishes via SQL.
 
-Database Verification: Use SELECT * FROM orders; to track the state transitions of your orders.
+Order Tracking: Use SELECT * FROM orders; to track the state transitions.
 
 Service Health: Monitor the logs to ensure gRPC connections are established on ports 50051, 50052, and 50053.
 
@@ -72,11 +72,11 @@ Builds multi-stage Docker images for each microservice.
 
 Pushes the images to Docker Hub (benrayanayassine/gourmet-go).
 
-🚀 Future Roadmap & Enhancements
-Event-Driven Evolution: Transition from gRPC-based orchestration to Apache Kafka or RabbitMQ for better asynchronous handling.
+🔮 Future Roadmap & Enhancements
+Event-Driven Evolution: Transition from gRPC to Apache Kafka for asynchronous event handling.
 
-Observability Stack: Integrate Prometheus and Grafana for metrics, and Jaeger for distributed tracing.
+Observability: Integrate Prometheus & Grafana for metrics, and Jaeger for distributed tracing.
 
-API Gateway: Implement Spring Cloud Gateway for centralized routing and security.
+API Gateway: Implement Spring Cloud Gateway for centralized routing and security (JWT).
 
-Resilience Patterns: Add Circuit Breakers using Resilience4j to prevent cascading failures.
+Resilience: Add Circuit Breakers using Resilience4j.
