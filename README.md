@@ -4,33 +4,32 @@ GourmetGo is a cloud-native microservices application built with Spring Boot 3 a
 🏗️ Architecture Overview
 The system consists of three core microservices, each with its own isolated database to ensure loose coupling and scalability:
 
-Order Service: Acts as the Saga Orchestrator. It manages the lifecycle of an order and coordinates with other services.
-
-Kitchen Service: Handles meal preparation logic and recipe management.
-
-Accounting Service: Manages invoicing and payment processing.
-
-🛠️ Technical Stack
-Backend: Spring Boot 3.x, Java 21
-
-Communication: gRPC (Protocol Buffers)
-
-Database: PostgreSQL (Independent instances per service)
-
-DevOps: Docker, Docker Compose, GitHub Actions (CI/CD)
-
-Migration: Flyway
+Service,Responsibility,Port
+Order Service,Saga Orchestrator & Order Lifecycle,50051
+Kitchen Service,Recipe Management & Meal Prep,50052
+Accounting Service,Invoicing & Payment Processing,50053
 
 🚦 Saga Workflow (Orchestration)
 The system ensures data consistency across services using a state-machine approach:
 
 Order Created: Status is initially set to PENDING.
 
-Kitchen Check: Orchestrator calls the Kitchen Service to verify availability and start preparation.
+Kitchen Check: Orchestrator calls the Kitchen Service to verify availability.
 
 Payment Processing: Orchestrator calls the Accounting Service to generate an invoice.
 
 Completion: Once both services respond successfully, the order status is updated to COMPLETED.
+
+🛠️ Technical Stack
+Backend: Spring Boot 3.x, Java 21
+
+Communication: gRPC (Protocol Buffers)
+
+Persistence: PostgreSQL (Individual containers per service)
+
+DevOps: Docker, Docker Compose, GitHub Actions (CI/CD)
+
+Migration: Flyway
 
 🚀 Getting Started
 📋 Prerequisites
@@ -41,42 +40,28 @@ JDK 21
 Maven
 
 💻 Running the System
-Clone the repository:
+Clone & Infrastructure:
 
 Bash
 git clone https://github.com/yassinebenrayana-tech/gourmet-go.git
-Spin up the infrastructure (Databases):
-
-Bash
 docker-compose up -d
-Build and Run Services:
-Launch each service (OrderServer, KitchenServer, AccountingServer) from your IDE or via Maven:
+Run Services:
+Launch OrderServer, KitchenServer, and AccountingServer from your IDE or terminal:
 
 Bash
 mvn spring-boot:run
-🧪 Testing & Results
-Since the services communicate via gRPC, you can manually verify the persistence and communication:
-
-Data Population: Connect to the Order DB (Port 5431) and insert initial dishes via SQL.
-
-Order Tracking: Use SELECT * FROM orders; to track the state transitions.
-
-Service Health: Monitor the logs to ensure gRPC connections are established on ports 50051, 50052, and 50053.
-
 📈 CI/CD Pipeline
-This project includes a fully automated GitHub Actions workflow that:
+This project features an automated GitHub Actions pipeline:
 
-Compiles and tests the code using Maven.
+Build: Maven compilation and unit testing.
 
-Builds multi-stage Docker images for each microservice.
+Dockerize: Multi-stage builds for optimized images.
 
-Pushes the images to Docker Hub (benrayanayassine/gourmet-go).
+Registry: Images pushed to Docker Hub (benrayanayassine/gourmet-go).
 
-🔮 Future Roadmap & Enhancements
-Event-Driven Evolution: Transition from gRPC to Apache Kafka for asynchronous event handling.
+🔮 Future Roadmap
+Event-Streaming: Migrating gRPC calls to Apache Kafka.
 
-Observability: Integrate Prometheus & Grafana for metrics, and Jaeger for distributed tracing.
+Observability: Adding Prometheus & Grafana dashboards.
 
-API Gateway: Implement Spring Cloud Gateway for centralized routing and security (JWT).
-
-Resilience: Add Circuit Breakers using Resilience4j.
+Security: Centralized JWT Authentication via API Gateway.
