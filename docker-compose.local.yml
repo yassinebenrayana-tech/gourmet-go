@@ -1,16 +1,85 @@
 services:
+  order-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: order_db
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5431:5432"
+
+  kitchen-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: kitchen_db
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+
+  accounting-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: accounting_db
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+
   order-service:
     build: .
     image: gourmet-go:local
+    restart: on-failure
+    environment:
+      - SPRING_PROFILES_ACTIVE=order
+      - ORDER_DB_HOST=order-db
+      - ORDER_DB_PORT=5432
+    ports:
+      - "19091:9091"
+    depends_on:
+      - order-db
 
   kitchen-service:
     build: .
     image: gourmet-go:local
+    restart: on-failure
+    environment:
+      - SPRING_PROFILES_ACTIVE=kitchen
+      - KITCHEN_DB_HOST=kitchen-db
+      - KITCHEN_DB_PORT=5432
+    ports:
+      - "19092:9092"
+    depends_on:
+      - kitchen-db
 
   accounting-service:
     build: .
     image: gourmet-go:local
+    restart: on-failure
+    environment:
+      - SPRING_PROFILES_ACTIVE=accounting
+      - ACCOUNTING_DB_HOST=accounting-db
+      - ACCOUNTING_DB_PORT=5432
+    ports:
+      - "19093:9093"
+    depends_on:
+      - accounting-db
 
   order-orchestrator:
     build: .
     image: gourmet-go:local
+    restart: on-failure
+    environment:
+      - SPRING_PROFILES_ACTIVE=orchestrator
+      - ORDER_DB_HOST=order-db
+      - ORDER_DB_PORT=5432
+      - ORDER_SERVICE_HOST=order-service
+      - ORDER_SERVICE_PORT=9091
+      - KITCHEN_SERVICE_HOST=kitchen-service
+      - KITCHEN_SERVICE_PORT=9092
+      - ACCOUNTING_SERVICE_HOST=accounting-service
+      - ACCOUNTING_SERVICE_PORT=9093
+    ports:
+      - "18080:8080"
+    depends_on:
+      - order-db
+      - order-service
+      - kitchen-service
+      - accounting-service

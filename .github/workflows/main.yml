@@ -9,7 +9,7 @@ on:
       - main
 
 jobs:
-  build-package-docker:
+  build-and-test:
     runs-on: ubuntu-latest
 
     steps:
@@ -23,8 +23,8 @@ jobs:
           java-version: "21"
           cache: maven
 
-      - name: Build with Maven
-        run: mvn -B clean compile
+      - name: Build and run tests
+        run: mvn -B test
 
       - name: Package JAR
         run: mvn -B package -DskipTests
@@ -35,19 +35,41 @@ jobs:
           name: gourmet-go-jar
           path: target/*.jar
 
+  docker:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Package JAR
+        run: mvn -B package -DskipTests
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Log in to Docker Hub
-        if: github.event_name == 'push'
+      - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build Docker image
-        run: docker build -t benrayanayassine/gourmet-go:latest .
-
-      - name: Push Docker image to Docker Hub
-        if: github.event_name == 'push'
-        run: docker push benrayanayassine/gourmet-go:latest
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/gourmet-go:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/gourmet-go:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

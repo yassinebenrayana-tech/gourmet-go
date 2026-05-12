@@ -8,8 +8,20 @@
     :root {
       color-scheme: light;
       font-family: Inter, Segoe UI, Arial, sans-serif;
-      background: #f4f6f8;
-      color: #1d252d;
+      background: #eef2f5;
+      color: #18212b;
+      --panel: #ffffff;
+      --line: #d9e0e7;
+      --muted: #637083;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --pending: #b45309;
+      --pending-soft: #fffbeb;
+      --ink: #111827;
     }
 
     * { box-sizing: border-box; }
@@ -17,128 +29,380 @@
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.88), rgba(238,242,245,0.96)),
+        url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1800&q=80") center / cover fixed;
     }
 
-    main {
-      width: min(920px, 100%);
+    button, input { font: inherit; }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .health {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.88);
+      color: var(--brand-dark);
+      font-size: 13px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .health::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .step {
+      min-height: 92px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.92);
+    }
+
+    .step span {
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .step strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
       gap: 18px;
       align-items: start;
     }
 
-    section {
-      background: #ffffff;
-      border: 1px solid #d8dee4;
+    .panel {
+      border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 22px;
-      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
+      background: var(--panel);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
     }
 
-    h1 {
-      grid-column: 1 / -1;
-      margin: 0 0 2px;
-      font-size: 32px;
-      line-height: 1.1;
+    .panel-header {
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid var(--line);
     }
 
     h2 {
-      margin: 0 0 18px;
-      font-size: 18px;
+      font-size: 20px;
+      line-height: 1.2;
     }
+
+    .panel-header p {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .panel-body { padding: 22px; }
 
     label {
       display: grid;
-      gap: 7px;
-      margin-bottom: 14px;
-      font-size: 14px;
-      font-weight: 650;
+      gap: 8px;
+      margin-bottom: 15px;
+      color: #263241;
+      font-size: 13px;
+      font-weight: 750;
     }
 
     input {
       width: 100%;
-      min-height: 42px;
-      border: 1px solid #b8c2cc;
-      border-radius: 6px;
-      padding: 0 12px;
-      font: inherit;
+      min-height: 46px;
+      border: 1px solid #bcc7d2;
+      border-radius: 8px;
+      padding: 0 13px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
 
-    button {
-      min-height: 42px;
-      border: 0;
-      border-radius: 6px;
-      padding: 0 16px;
-      background: #0f766e;
-      color: white;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button.secondary { background: #334155; }
-
-    pre {
-      min-height: 120px;
-      margin: 18px 0 0;
-      padding: 14px;
-      overflow: auto;
-      white-space: pre-wrap;
-      border-radius: 6px;
-      background: #111827;
-      color: #e5e7eb;
-      font-size: 13px;
+    input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
 
     .actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      flex-wrap: wrap;
+      margin-top: 2px;
     }
 
-    @media (max-width: 760px) {
-      main { grid-template-columns: 1fr; }
-      h1 { font-size: 26px; }
+    button {
+      min-height: 46px;
+      border: 0;
+      border-radius: 8px;
+      padding: 0 16px;
+      color: #fff;
+      background: var(--brand);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease;
+    }
+
+    button:hover { background: var(--brand-dark); transform: translateY(-1px); }
+    button:disabled { cursor: wait; opacity: 0.72; transform: none; }
+    button.secondary { background: #334155; }
+    button.secondary:hover { background: #1f2937; }
+
+    .result {
+      min-height: 122px;
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .result-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 850;
+      background: #e2e8f0;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .badge.APPROVED,
+    .badge.success {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .badge.REJECTED,
+    .badge.error {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .badge.APPROVAL_PENDING {
+      background: var(--pending-soft);
+      color: var(--pending);
+    }
+
+    .details {
+      display: grid;
+      gap: 8px;
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .details code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #e8edf3;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .history {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .workflow { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 20px, 1120px); padding-top: 16px; }
+      .workflow { grid-template-columns: 1fr; }
+      .actions { grid-template-columns: 1fr; }
+      .panel-body, .panel-header { padding-left: 16px; padding-right: 16px; }
+      .history-row { align-items: flex-start; flex-direction: column; }
     }
   </style>
 </head>
 <body>
-<main>
-  <h1>Gourmet-Go Order System</h1>
-
-  <section>
-    <h2>Create Order</h2>
-    <form id="create-form">
-      <label>
-        Order ID
-        <input id="order-id" name="orderId" placeholder="ORD-1001" required>
-      </label>
-      <label>
-        Amount
-        <input id="amount" name="amount" type="number" min="0" step="0.01" value="49.99" required>
-      </label>
-      <div class="actions">
-        <button type="submit">Create</button>
-        <button class="secondary" type="button" id="fail-demo">Failure demo</button>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">G</div>
+      <div>
+        <h1>Gourmet-Go</h1>
+        <p class="subtitle">Distributed order orchestration with gRPC services, PostgreSQL databases, and Saga compensation.</p>
       </div>
-    </form>
-    <pre id="create-output">Ready.</pre>
+    </div>
+    <div class="health">Orchestrator online</div>
+  </header>
+
+  <section class="workflow" aria-label="Saga workflow">
+    <div class="step"><span>Step 1</span><strong>Order pending</strong></div>
+    <div class="step"><span>Step 2</span><strong>Kitchen ticket</strong></div>
+    <div class="step"><span>Step 3</span><strong>Payment check</strong></div>
+    <div class="step"><span>Step 4</span><strong>Approve or rollback</strong></div>
   </section>
 
-  <section>
-    <h2>Order Status</h2>
-    <form id="status-form">
-      <label>
-        Order ID
-        <input id="status-order-id" placeholder="ORD-1001" required>
-      </label>
-      <button type="submit">Check Status</button>
-    </form>
-    <pre id="status-output">No order selected.</pre>
-  </section>
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Create Order</h2>
+        <p>Orders below 100 are approved. Orders at 100 or above trigger compensation.</p>
+      </div>
+      <div class="panel-body">
+        <form id="create-form">
+          <label>
+            Order ID
+            <input id="order-id" name="orderId" placeholder="ORD-1001" required>
+          </label>
+          <label>
+            Amount
+            <input id="amount" name="amount" type="number" min="0" step="0.01" value="49.99" required>
+          </label>
+          <div class="actions">
+            <button id="create-button" type="submit">Create Order</button>
+            <button class="secondary" type="button" id="fail-demo">Failure Demo</button>
+          </div>
+        </form>
+
+        <div class="result" id="create-output">
+          <div class="result-title">
+            <span>Latest Saga Result</span>
+            <span class="badge">READY</span>
+          </div>
+          <div class="details">
+            <span class="empty">Create an order to see the orchestration result.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Order Status</h2>
+        <p>Check the final state stored by the Order Service.</p>
+      </div>
+      <div class="panel-body">
+        <form id="status-form">
+          <label>
+            Order ID
+            <input id="status-order-id" placeholder="ORD-1001" required>
+          </label>
+          <button id="status-button" type="submit">Check Status</button>
+        </form>
+
+        <div class="result" id="status-output">
+          <div class="result-title">
+            <span>Current Status</span>
+            <span class="badge">NONE</span>
+          </div>
+          <div class="details">
+            <span class="empty">No order selected.</span>
+          </div>
+        </div>
+
+        <div class="history" id="history"></div>
+      </div>
+    </section>
+  </div>
 </main>
 
 <script>
@@ -146,32 +410,114 @@
   const statusForm = document.querySelector("#status-form");
   const createOutput = document.querySelector("#create-output");
   const statusOutput = document.querySelector("#status-output");
+  const history = document.querySelector("#history");
   const orderIdInput = document.querySelector("#order-id");
   const statusOrderIdInput = document.querySelector("#status-order-id");
   const amountInput = document.querySelector("#amount");
+  const createButton = document.querySelector("#create-button");
+  const statusButton = document.querySelector("#status-button");
 
-  function show(target, value) {
-    target.textContent = typeof value === "string" ? value : JSON.stringify(value, null, 2);
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#039;"
+    }[char]));
+  }
+
+  function renderResult(target, title, badge, rows, badgeClass = "") {
+    target.innerHTML = `
+      <div class="result-title">
+        <span>${escapeHtml(title)}</span>
+        <span class="badge ${escapeHtml(badgeClass || badge)}">${escapeHtml(badge)}</span>
+      </div>
+      <div class="details">
+        ${rows.map((row) => `<span>${row}</span>`).join("")}
+      </div>
+    `;
+  }
+
+  function setBusy(button, busy, label) {
+    button.disabled = busy;
+    button.textContent = busy ? "Working..." : label;
+  }
+
+  function addHistory(orderId, status) {
+    const row = document.createElement("div");
+    row.className = "history-row";
+    row.innerHTML = `
+      <strong>${escapeHtml(orderId)}</strong>
+      <span class="badge ${escapeHtml(status)}">${escapeHtml(status)}</span>
+    `;
+    history.prepend(row);
   }
 
   async function createOrder(orderId, amount) {
-    const params = new URLSearchParams({ orderId, amount });
-    const response = await fetch(`/api/orchestrator/execute-saga?${params}`, { method: "POST" });
-    const payload = await response.json();
-    show(createOutput, payload);
-    statusOrderIdInput.value = orderId;
-    await loadStatus(orderId);
+    setBusy(createButton, true, "Create Order");
+    renderResult(createOutput, "Latest Saga Result", "RUNNING", [
+      `Processing order <code>${escapeHtml(orderId)}</code> with amount <code>${escapeHtml(amount)}</code>.`
+    ]);
+
+    try {
+      const params = new URLSearchParams({ orderId, amount });
+      const response = await fetch(`/api/orchestrator/execute-saga?${params}`, { method: "POST" });
+      const payload = await response.json();
+
+      if (!response.ok) {
+        throw new Error(payload.message || "Saga execution failed.");
+      }
+
+      renderResult(createOutput, "Latest Saga Result", "SUCCESS", [
+        `Order <code>${escapeHtml(payload.orderId)}</code> was processed.`,
+        `Amount: <code>${escapeHtml(payload.amount)}</code>`,
+        escapeHtml(payload.message)
+      ], "success");
+
+      statusOrderIdInput.value = orderId;
+      await loadStatus(orderId);
+    } catch (error) {
+      renderResult(createOutput, "Latest Saga Result", "ERROR", [
+        escapeHtml(error.message)
+      ], "error");
+    } finally {
+      setBusy(createButton, false, "Create Order");
+    }
   }
 
   async function loadStatus(orderId) {
-    const response = await fetch(`/api/orchestrator/orders/${encodeURIComponent(orderId)}`);
-    const payload = await response.json();
-    show(statusOutput, payload);
+    setBusy(statusButton, true, "Check Status");
+    renderResult(statusOutput, "Current Status", "LOADING", [
+      `Fetching status for <code>${escapeHtml(orderId)}</code>.`
+    ]);
+
+    try {
+      const response = await fetch(`/api/orchestrator/orders/${encodeURIComponent(orderId)}`);
+      const payload = await response.json();
+      const status = payload.status || "UNKNOWN";
+
+      renderResult(statusOutput, "Current Status", status, [
+        `Order ID: <code>${escapeHtml(payload.orderId)}</code>`,
+        `Status: <code>${escapeHtml(status)}</code>`
+      ]);
+
+      if (status !== "NOT_FOUND") {
+        addHistory(payload.orderId, status);
+      }
+    } catch (error) {
+      renderResult(statusOutput, "Current Status", "ERROR", [
+        escapeHtml(error.message)
+      ], "error");
+    } finally {
+      setBusy(statusButton, false, "Check Status");
+    }
   }
 
   createForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    await createOrder(orderIdInput.value.trim(), amountInput.value);
+    const orderId = orderIdInput.value.trim();
+    await createOrder(orderId, amountInput.value);
   });
 
   statusForm.addEventListener("submit", async (event) => {

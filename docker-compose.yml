@@ -3,97 +3,111 @@ services:
     image: postgres:16
     environment:
       POSTGRES_DB: order_db
-      POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
     ports:
       - "5431:5432"
+    networks:
+      - backend
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d order_db"]
-      interval: 5s
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
       timeout: 5s
-      retries: 10
+      retries: 5
 
   kitchen-db:
     image: postgres:16
     environment:
       POSTGRES_DB: kitchen_db
-      POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
     ports:
       - "5432:5432"
+    networks:
+      - backend
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d kitchen_db"]
-      interval: 5s
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
       timeout: 5s
-      retries: 10
+      retries: 5
 
   accounting-db:
     image: postgres:16
     environment:
       POSTGRES_DB: accounting_db
-      POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
     ports:
       - "5433:5432"
+    networks:
+      - backend
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d accounting_db"]
-      interval: 5s
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
       timeout: 5s
-      retries: 10
+      retries: 5
 
   order-service:
-    image: ${DOCKER_IMAGE:-benrayanayassine/gourmet-go:latest}
+    image: ${DOCKERHUB_USERNAME:-benrayanayassine}/gourmet-go:latest
+    restart: on-failure
     environment:
-      SPRING_PROFILES_ACTIVE: order
-      ORDER_DB_HOST: order-db
-      ORDER_DB_PORT: 5432
+      - SPRING_PROFILES_ACTIVE=order
+      - ORDER_DB_HOST=order-db
+      - ORDER_DB_PORT=5432
     ports:
-      - "8081:8081"
-      - "9091:9091"
+      - "19081:19081"
+      - "19091:19091"
     depends_on:
       order-db:
         condition: service_healthy
+    networks:
+      - backend
 
   kitchen-service:
-    image: ${DOCKER_IMAGE:-benrayanayassine/gourmet-go:latest}
+    image: ${DOCKERHUB_USERNAME:-benrayanayassine}/gourmet-go:latest
+    restart: on-failure
     environment:
-      SPRING_PROFILES_ACTIVE: kitchen
-      KITCHEN_DB_HOST: kitchen-db
-      KITCHEN_DB_PORT: 5432
+      - SPRING_PROFILES_ACTIVE=kitchen
+      - KITCHEN_DB_HOST=kitchen-db
+      - KITCHEN_DB_PORT=5432
     ports:
-      - "8082:8082"
-      - "9092:9092"
+      - "19082:19082"
+      - "19092:19092"
     depends_on:
       kitchen-db:
         condition: service_healthy
+    networks:
+      - backend
 
   accounting-service:
-    image: ${DOCKER_IMAGE:-benrayanayassine/gourmet-go:latest}
+    image: ${DOCKERHUB_USERNAME:-benrayanayassine}/gourmet-go:latest
+    restart: on-failure
     environment:
-      SPRING_PROFILES_ACTIVE: accounting
-      ACCOUNTING_DB_HOST: accounting-db
-      ACCOUNTING_DB_PORT: 5432
+      - SPRING_PROFILES_ACTIVE=accounting
+      - ACCOUNTING_DB_HOST=accounting-db
+      - ACCOUNTING_DB_PORT=5432
     ports:
-      - "8083:8083"
-      - "9093:9093"
+      - "19083:19083"
+      - "19093:19093"
     depends_on:
       accounting-db:
         condition: service_healthy
+    networks:
+      - backend
 
   order-orchestrator:
-    image: ${DOCKER_IMAGE:-benrayanayassine/gourmet-go:latest}
+    image: ${DOCKERHUB_USERNAME:-benrayanayassine}/gourmet-go:latest
+    restart: on-failure
     environment:
-      SPRING_PROFILES_ACTIVE: orchestrator
-      ORDER_DB_HOST: order-db
-      ORDER_DB_PORT: 5432
-      ORDER_SERVICE_HOST: order-service
-      ORDER_SERVICE_PORT: 9091
-      KITCHEN_SERVICE_HOST: kitchen-service
-      KITCHEN_SERVICE_PORT: 9092
-      ACCOUNTING_SERVICE_HOST: accounting-service
-      ACCOUNTING_SERVICE_PORT: 9093
+      - SPRING_PROFILES_ACTIVE=orchestrator
+      - ORDER_DB_HOST=order-db
+      - ORDER_DB_PORT=5432
+      - ORDER_SERVICE_HOST=order-service
+      - ORDER_SERVICE_PORT=9091
+      - KITCHEN_SERVICE_HOST=kitchen-service
+      - KITCHEN_SERVICE_PORT=9092
+      - ACCOUNTING_SERVICE_HOST=accounting-service
+      - ACCOUNTING_SERVICE_PORT=9093
     ports:
-      - "8080:8080"
+      - "18080:8080"
+      - "19090:9090"
     depends_on:
       order-db:
         condition: service_healthy
@@ -103,3 +117,9 @@ services:
         condition: service_started
       accounting-service:
         condition: service_started
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
